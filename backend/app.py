@@ -36,6 +36,25 @@ with app.app_context():
         )
         db.session.add(admin)
         db.session.commit()
+    
+    # 创建默认成员用户
+    members = [
+        {'username': 'member1', 'password': 'member123', 'role': 'member', 'email': 'member1@example.com'},
+        {'username': 'member2', 'password': 'member123', 'role': 'member', 'email': 'member2@example.com'},
+        {'username': 'member3', 'password': 'member123', 'role': 'member', 'email': 'member3@example.com'}
+    ]
+    
+    for member_data in members:
+        member = User.query.filter_by(username=member_data['username']).first()
+        if not member:
+            member = User(
+                username=member_data['username'],
+                password_hash=pbkdf2_sha256.hash(member_data['password']),
+                role=member_data['role'],
+                email=member_data['email']
+            )
+            db.session.add(member)
+            db.session.commit()
 
 # 初始化JWT
 jwt = JWTManager(app)

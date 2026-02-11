@@ -2,8 +2,8 @@ import os
 from datetime import datetime
 from flask import Blueprint, request, jsonify, render_template, send_file, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from backend.models import db, File, Task, User
-from backend.services.wecom_drive import WecomDriveService
+from models import db, File, Task, User
+from services.wecom_drive import WecomDriveService
 
 # 创建蓝图
 files_bp = Blueprint('files', __name__)

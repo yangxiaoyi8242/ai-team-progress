@@ -1,8 +1,8 @@
 from datetime import datetime, date, timedelta
 from flask import Blueprint, request, jsonify, render_template, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from backend.models import db, Task, Progress, User
-from backend.services.email_service import EmailService
+from models import db, Task, Progress, User
+from services.email_service import EmailService
 
 # 创建蓝图
 reminder_bp = Blueprint('reminder', __name__)

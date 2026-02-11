@@ -22,13 +22,24 @@ def login():
     if not username or not password:
         return jsonify({'code': 400, 'message': '用户名和密码不能为空'}), 400
     
-    # 简化登录逻辑，直接验证用户名密码
-    if username == 'admin' and password == 'admin123':
-        # 创建访问令牌
-        access_token = create_access_token(identity={'id': 1, 'username': 'admin', 'role': 'admin'})
-        return jsonify({'code': 200, 'message': '登录成功', 'access_token': access_token, 'role': 'admin', 'redirect': '/admin'})
-    else:
+    # 从数据库中查询用户
+    from models import db, User
+    user = User.query.filter_by(username=username).first()
+    
+    if not user:
         return jsonify({'code': 401, 'message': '用户名或密码错误'}), 401
+    
+    # 验证密码
+    if not pbkdf2_sha256.verify(password, user.password_hash):
+        return jsonify({'code': 401, 'message': '用户名或密码错误'}), 401
+    
+    # 创建访问令牌
+    access_token = create_access_token(identity={'id': user.id, 'username': user.username, 'role': user.role})
+    
+    # 根据用户角色返回不同的重定向地址
+    redirect_url = '/admin' if user.role == 'admin' else '/member'
+    
+    return jsonify({'code': 200, 'message': '登录成功', 'access_token': access_token, 'role': user.role, 'redirect': redirect_url})
 
 @auth_bp.route('/register', methods=['POST'])
 def register():

@@ -1,7 +1,7 @@
 from datetime import datetime
 from flask import Blueprint, request, jsonify, render_template, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from backend.models import db, Progress, Task, User
+from models import db, Progress, Task, User
 
 # 创建蓝图
 progress_bp = Blueprint('progress', __name__)

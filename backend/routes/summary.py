@@ -1,8 +1,8 @@
 from datetime import datetime, date, timedelta
 from flask import Blueprint, request, jsonify, render_template, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from backend.models import db, Task, Progress, File, User
-from backend.services.llm_client import LLMClient
+from models import db, Task, Progress, File, User
+from services.llm_client import LLMClient
 
 # 创建蓝图
 summary_bp = Blueprint('summary', __name__)
